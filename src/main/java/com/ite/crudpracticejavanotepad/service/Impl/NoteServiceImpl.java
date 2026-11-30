@@ -1,5 +1,6 @@
 package com.ite.crudpracticejavanotepad.service.Impl;
 
+import com.ite.crudpracticejavanotepad.exception.BusinessException;
 import com.ite.crudpracticejavanotepad.mapper.NoteMapper;
 import com.ite.crudpracticejavanotepad.pojo.Note;
 import com.ite.crudpracticejavanotepad.pojo.NoteDTO;
@@ -38,7 +39,7 @@ public class NoteServiceImpl implements NoteService {
         Note byIdAndUserId = noteMapper.findByIdAndUserId(noteId, userId);
 
         if(byIdAndUserId==null){
-            throw new RuntimeException("笔记不存在");
+            throw new BusinessException("笔记不存在");
         }
 
         noteMapper.deleteByIdAndUserId(noteId,userId);
@@ -51,7 +52,7 @@ public class NoteServiceImpl implements NoteService {
 
         Note byIdAndUserId = noteMapper.findByIdAndUserId(noteId, userId);
         if(byIdAndUserId==null){
-            throw new RuntimeException("笔记不存在");
+            throw new BusinessException("笔记不存在");
         }
 
         Note note = new Note();
@@ -71,7 +72,7 @@ public class NoteServiceImpl implements NoteService {
         Note note = noteMapper.findByIdAndUserId(noteId,userId);
 
         if(note==null){
-            throw new RuntimeException("笔记不存在");
+            throw new BusinessException("笔记不存在");
         }
 
         return note;

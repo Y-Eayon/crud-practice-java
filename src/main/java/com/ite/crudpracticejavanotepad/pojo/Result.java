@@ -11,26 +11,16 @@ import java.util.ArrayList;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Result<T> {
-    private String status;//0成功，1失败
+    private String status;//200成功，401，404，500失败
     private String message;
     private T result;
 
 
-    //失败且固定返回且不带返回数据
-    public static <T> Result<T> fail(){
-        
-        Result<T> fail =  new Result<T>();
-        fail.setStatus("1");
-        fail.setMessage("操作失败");
-
-        return fail;
-    }
-
     //失败且不固定返回且带返回数据
-    public static <T> Result<T> fail(String message,T result){
+    public static <T> Result<T> fail(String status ,String message,T result){
 
         Result<T> fail =  new Result<T>();
-        fail.setStatus("1");
+        fail.setStatus(status);
         fail.setMessage(message);
         fail.setResult(result);
 
@@ -42,7 +32,7 @@ public class Result<T> {
 
         Result<T> seccess =  new Result<T>();
 
-        seccess.setStatus("0");
+        seccess.setStatus("200");
         seccess.setMessage("操作成功");
 
         return seccess;
@@ -53,7 +43,7 @@ public class Result<T> {
 
         Result<T> seccess =  new Result<T>();
 
-        seccess.setStatus("0");
+        seccess.setStatus("200");
         seccess.setMessage(message);
         seccess.setResult(result);
 

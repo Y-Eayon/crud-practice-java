@@ -21,9 +21,8 @@ public class NoteController {
 
     //增加笔记
     @PostMapping
-    public Result<Void> addNote(@RequestBody NoteDTO noteDTO, HttpSession session) {
+    public Result<Void> addNote(@RequestBody NoteDTO noteDTO, @SessionAttribute("UID") Long userId) {
 
-        Long userId =(Long) session.getAttribute("UID");
         noteService.addNote(noteDTO,userId);
 
         return Result.success();
@@ -32,9 +31,8 @@ public class NoteController {
 
     //删除笔记
     @DeleteMapping("/{noteId}")
-    public Result<Void> deleteNote(@PathVariable Long noteId,HttpSession session) {
+    public Result<Void> deleteNote(@PathVariable Long noteId,@SessionAttribute("UID") Long userId) {
 
-        Long userId =(Long) session.getAttribute("UID");
         noteService.deleteNote(noteId,userId);
         return Result.success();
 
@@ -42,9 +40,8 @@ public class NoteController {
 
     //修改笔记
     @PutMapping("/{noteId}")
-    public Result<Void> changeNote(@PathVariable Long noteId, @RequestBody NoteDTO noteDTO,HttpSession session) {
+    public Result<Void> changeNote(@PathVariable Long noteId, @RequestBody NoteDTO noteDTO,@SessionAttribute("UID") Long userId) {
 
-        Long userId =(Long) session.getAttribute("UID");
         noteService.changeNote(noteId, noteDTO,userId);
         return Result.success();
 
@@ -52,16 +49,15 @@ public class NoteController {
 
     //查询笔记
     @GetMapping("/{noteId}")
-    public Result<Note> searchNote(@PathVariable Long noteId,HttpSession session) {
+    public Result<Note> searchNote(@PathVariable Long noteId,@SessionAttribute("UID") Long userId) {
 
-        return Result.success("查询成功", noteService.searchNote(noteId,(Long)session.getAttribute("UID")));
+        return Result.success("查询成功", noteService.searchNote(noteId,userId));
 
     }
 
     //查询全部笔记
     @GetMapping("/findAll")
-    public Result<ArrayList<Note>> searchAllNotes(HttpSession session) {
-        Long userId =(Long) session.getAttribute("UID");
+    public Result<ArrayList<Note>> searchAllNotes(@SessionAttribute("UID") Long userId) {
         return Result.success("查询全部笔记成功", noteService.searchAllNotes(userId));
     }
 }
