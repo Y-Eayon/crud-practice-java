@@ -2,8 +2,10 @@ package com.ite.crudpracticejavanotepad.service.Impl;
 
 import com.ite.crudpracticejavanotepad.mapper.UserMapper;
 import com.ite.crudpracticejavanotepad.pojo.User;
-import com.ite.crudpracticejavanotepad.pojo.UserDTO;
+import com.ite.crudpracticejavanotepad.pojo.UserLoginDTO;
+import com.ite.crudpracticejavanotepad.pojo.UserRegisterDTO;
 import com.ite.crudpracticejavanotepad.service.UserService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,41 +25,51 @@ public class UserServiceImpl implements UserService {
     UserMapper userMapper;
 
     @Override
-    public void register(User user) {
+    public void register(UserRegisterDTO userRegisterDTO) {
 
         //昵称长度限制
-        if(user.getNickname()==null||user.getNickname().length()>6){
+        if(userRegisterDTO.getNickname()==null||userRegisterDTO.getNickname().length()>6){
             throw new RuntimeException("昵称长度不合法");
         }
         //性别限制
-        if(!Objects.equals(user.getSex(), "男") && !Objects.equals(user.getSex(), "女")){
+        if(!Objects.equals(userRegisterDTO.getSex(), "男") && !Objects.equals(userRegisterDTO.getSex(), "女")){
             throw new RuntimeException("性别不合法");
         }
         //用户名限制
-        if(!user.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")){
+        if(!userRegisterDTO.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")){
             throw new RuntimeException("用户名格式错误");
         }
-        if(user.getUsername().equals(userMapper.findByUsername(user.getUsername()).getUsername())){
+        if(userRegisterDTO.getUsername().equals(userMapper.findByUsername(userRegisterDTO.getUsername()).getUsername())){
             throw new RuntimeException("用户名已存在");
         }
         //密码限制与修改
-        if(!user.getPassword().matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9_]{6,16}$")){
+        if(!userRegisterDTO.getPassword().matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9_]{6,16}$")){
             throw new RuntimeException("密码格式错误");
         }
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        userMapper.register(user.getNickname(),user.getSex(),user.getBirthday(),user.getUsername(),user.getPassword(), LocalDateTime.now(),LocalDateTime.now());
+
+
+        User user = new User();
+        user.setNickname(userRegisterDTO.getNickname());
+        user.setSex(userRegisterDTO.getSex());
+        user.setBirthday(userRegisterDTO.getBirthday());
+        user.setUsername(userRegisterDTO.getUsername());
+        user.setPassword(passwordEncoder.encode(userRegisterDTO.getPassword()));
+        user.setCreateTime(LocalDateTime.now());
+        user.setChangeTime(LocalDateTime.now());
+
+        userMapper.register(user);
     }
 
     @Override
-    public User login(UserDTO userDTO) {
+    public User login(UserLoginDTO userLoginDTO, HttpSession session) {
 
 
         //用户名限制
-        if(userDTO.getUsername()==null||userDTO.getPassword()==null){
+        if(userLoginDTO.getUsername()==null|| userLoginDTO.getPassword()==null){
             throw new RuntimeException("用户名或密码不能为空");
         }
 
-        User user = userMapper.findByUsername(userDTO.getUsername());
+        User user = userMapper.findByUsername(userLoginDTO.getUsername());
 
         if(user==null){
             throw new RuntimeException("用户名不存在或密码错误");
@@ -65,9 +77,11 @@ public class UserServiceImpl implements UserService {
 
         //密码限制
 
-        if(!passwordEncoder.matches(userDTO.getPassword(),user.getPassword())){
+        if(!passwordEncoder.matches(userLoginDTO.getPassword(),user.getPassword())){
             throw new RuntimeException("用户名不存在或密码错误");
         }
+
+        session.setAttribute("UID",user.getId());
 
         return user;
 

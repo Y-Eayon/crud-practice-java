@@ -2,6 +2,7 @@ package com.ite.crudpracticejavanotepad.service.Impl;
 
 import com.ite.crudpracticejavanotepad.mapper.NoteMapper;
 import com.ite.crudpracticejavanotepad.pojo.Note;
+import com.ite.crudpracticejavanotepad.pojo.NoteDTO;
 import com.ite.crudpracticejavanotepad.service.NoteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,38 +18,68 @@ public class NoteServiceImpl implements NoteService {
 
     //添加
     @Override
-    public void addNote(Note note) {
+    public void addNote(NoteDTO noteDTO,Long userId) {
 
-        noteMapper.addNote(note.getName(), LocalDateTime.now(), LocalDateTime.now(), note.getContent());
+        Note note = new Note();
+        note.setName(noteDTO.getName());
+        note.setCreateTime(LocalDateTime.now());
+        note.setChangeTime(LocalDateTime.now());
+        note.setContent(noteDTO.getContent());
+        note.setUserId(userId);
+
+        noteMapper.addNote(note);
 
     }
 
     //删除
     @Override
-    public void deleteNote(Long noteId) {
+    public void deleteNote(Long noteId,Long userId) {
 
-        noteMapper.deleteById(noteId);
+        NoteService noteService = new NoteServiceImpl();
+        Note note = noteService.searchNote(noteId, userId);
+        if(note==null){
+            throw new RuntimeException("笔记不存在");
+        }
+
+        noteMapper.deleteByIdAndUserId(noteId,userId);
 
     }
 
     //修改
     @Override
-    public void changeNote(Long noteId, Note note) {
+    public void changeNote(Long noteId, NoteDTO noteDTO,Long userId) {
 
-        noteMapper.updateById(noteId, note.getName(), LocalDateTime.now(), note.getContent());
+        Note byIdAndUserId = noteMapper.findByIdAndUserId(noteId, userId);
+        if(byIdAndUserId==null){
+            throw new RuntimeException("笔记不存在");
+        }
+
+        Note note = new Note();
+        note.setId(noteId);
+        note.setName(noteDTO.getName());
+        note.setChangeTime(LocalDateTime.now());
+        note.setContent(noteDTO.getContent());
+
+        noteMapper.updateByIdAndUserId(note,userId);
 
     }
 
     //查询
     @Override
-    public Note searchNote(Long noteId) {
+    public Note searchNote(Long noteId,Long userId) {
 
-        return noteMapper.findById(noteId);
+        Note note = noteMapper.findByIdAndUserId(noteId,userId);
+
+        if(note==null){
+            throw new RuntimeException("笔记不存在");
+        }
+
+        return note;
     }
 
     //查询所有
     @Override
-    public ArrayList<Note> searchAllNotes() {
-        return noteMapper.findAll();
+    public ArrayList<Note> searchAllNotes(Long userId) {
+        return noteMapper.findAllByUserId(userId);
     }
 }

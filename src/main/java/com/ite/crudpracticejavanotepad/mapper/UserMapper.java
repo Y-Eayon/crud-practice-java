@@ -2,12 +2,13 @@ package com.ite.crudpracticejavanotepad.mapper;
 
 import com.ite.crudpracticejavanotepad.pojo.User;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import java.time.LocalDateTime;
 import java.util.Date;
 
 @Mapper
 public interface UserMapper {
-    void register(String nickname, String sex, Date birthday, String username, String password, LocalDateTime createTime, LocalDateTime changeTime);
-    User findByUsername(String username);
+    void register(User user);
+    User findByUsername(@Param("username")String username);
 }

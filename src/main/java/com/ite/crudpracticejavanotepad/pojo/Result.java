@@ -1,54 +1,19 @@
 package com.ite.crudpracticejavanotepad.pojo;
 
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Result<T> {
     private String status;//0成功，1失败
     private String message;
     private T result;
-
-    public Result() {
-    }
-
-    public Result(String status, String message, T result) {
-        this.status = status;
-        this.message = message;
-        this.result = result;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
-    public T getResult() {
-        return result;
-    }
-
-    public void setResult(T result) {
-        this.result = result;
-    }
-
-    @Override
-    public String toString() {
-        return "Result{" +
-                "status='" + status + '\'' +
-                ", message='" + message + '\'' +
-                ", result=" + result +
-                '}';
-    }
 
 
     //失败且固定返回且不带返回数据
