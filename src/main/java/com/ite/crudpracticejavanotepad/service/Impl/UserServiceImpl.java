@@ -36,14 +36,15 @@ public class UserServiceImpl implements UserService {
             throw new RuntimeException("性别不合法");
         }
         //用户名限制
-        if(!userRegisterDTO.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")){
+        if(userRegisterDTO.getUsername()==null ||!userRegisterDTO.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")){
             throw new RuntimeException("用户名格式错误");
         }
-        if(userRegisterDTO.getUsername().equals(userMapper.findByUsername(userRegisterDTO.getUsername()).getUsername())){
+        User byUsername = userMapper.findByUsername(userRegisterDTO.getUsername());
+        if (byUsername!=null){
             throw new RuntimeException("用户名已存在");
         }
         //密码限制与修改
-        if(!userRegisterDTO.getPassword().matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9_]{6,16}$")){
+        if(userRegisterDTO.getPassword()==null ||!userRegisterDTO.getPassword().matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9_]{6,16}$")){
             throw new RuntimeException("密码格式错误");
         }
 

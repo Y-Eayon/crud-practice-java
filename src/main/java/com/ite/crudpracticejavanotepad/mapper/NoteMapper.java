@@ -13,5 +13,5 @@ public interface NoteMapper {
     void deleteByIdAndUserId(@Param("noteId") Long noteId,@Param("userId") Long userId);
     void updateByIdAndUserId(@Param("note") Note note,@Param("userId") Long userId);
     Note findByIdAndUserId(@Param("noteId") Long noteId,@Param("userId") Long userId);
-    ArrayList<Note> findAllByUserId(@Param("noteId") Long userId);
+    ArrayList<Note> findAllByUserId(@Param("userId") Long userId);
 }

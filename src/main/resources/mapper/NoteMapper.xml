@@ -3,13 +3,13 @@
 
 <mapper namespace="com.ite.crudpracticejavanotepad.mapper.NoteMapper">
     <select id="findByIdAndUserId" resultType="com.ite.crudpracticejavanotepad.pojo.Note">
-        select id, name, create_time, change_time, content
+        select id, name, create_time, change_time, content, user_id
         from note
         where id = #{noteId}
           AND user_id = #{userId}
     </select>
     <select id="findAllByUserId" resultType="com.ite.crudpracticejavanotepad.pojo.Note">
-        select id, name, create_time, change_time, content
+        select id, name, create_time, change_time, content, user_id
         from note
         where user_id = #{userId}
         order by id;
@@ -26,10 +26,11 @@
     </delete>
     <update id="updateByIdAndUserId">
         update note
-        SET
-        <if test="note.name!=null">name=#{note.name}</if>,
-        <if test="note.changeTime!=null">change_time=#{note.changeTime}</if>,
-        <if test="note.content!=null">content=#{note.content}</if>
+        <set>
+            <if test="note.name!=null">name=#{note.name},</if>
+            <if test="note.changeTime!=null">change_time=#{note.changeTime},</if>
+            <if test="note.content!=null">content=#{note.content},</if>
+        </set>
         where id=#{note.id}
         And user_id = #{userId}
     </update>

@@ -35,9 +35,9 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public void deleteNote(Long noteId,Long userId) {
 
-        NoteService noteService = new NoteServiceImpl();
-        Note note = noteService.searchNote(noteId, userId);
-        if(note==null){
+        Note byIdAndUserId = noteMapper.findByIdAndUserId(noteId, userId);
+
+        if(byIdAndUserId==null){
             throw new RuntimeException("笔记不存在");
         }
 
