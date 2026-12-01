@@ -91,9 +91,20 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public List<Note> searchByPage(NotePageDTO notePageDTO, Long userId) {
 
+        //先进行判空
         if(notePageDTO.getPageSize()==null||notePageDTO.getPageNum()==null){
             throw new BusinessException("参数错误");
         }
+        //页码合法校验
+        Long total = noteMapper.countNoteByUserId(userId);
+        long l = (total + notePageDTO.getPageSize() - 1) / notePageDTO.getPageSize();
+
+        if(notePageDTO.getPageNum()>l){
+            throw new BusinessException("页码不存在");
+        }
+
+
+
         NoteQueryParam noteQueryParam = new NoteQueryParam();
 
         noteQueryParam.setUserId(userId);

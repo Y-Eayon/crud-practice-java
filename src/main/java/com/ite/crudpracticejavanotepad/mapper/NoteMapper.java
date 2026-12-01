@@ -17,4 +17,5 @@ public interface NoteMapper {
     Note findByIdAndUserId(@Param("noteId") Long noteId,@Param("userId") Long userId);
     ArrayList<Note> findAllByUserId(@Param("userId") Long userId);
     List<Note> findPageByUserId(NoteQueryParam noteQueryParam);
+    Long countNoteByUserId(@Param("userId")Long userId);
 }
