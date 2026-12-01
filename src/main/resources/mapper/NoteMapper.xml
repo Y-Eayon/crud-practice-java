@@ -34,4 +34,11 @@
         where id=#{note.id}
         And user_id = #{userId}
     </update>
+    <select id="findPageByUserId" resultType="com.ite.crudpracticejavanotepad.pojo.Note">
+        SELECT id,name,create_time,change_time,content from note
+        <where>
+            user_id = #{userId}
+        </where>
+        limit #{offset},#{pageSize}
+    </select>
 </mapper>

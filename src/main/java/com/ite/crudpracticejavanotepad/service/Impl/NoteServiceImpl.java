@@ -4,12 +4,15 @@ import com.ite.crudpracticejavanotepad.exception.BusinessException;
 import com.ite.crudpracticejavanotepad.mapper.NoteMapper;
 import com.ite.crudpracticejavanotepad.pojo.Note;
 import com.ite.crudpracticejavanotepad.pojo.NoteDTO;
+import com.ite.crudpracticejavanotepad.pojo.NotePageDTO;
+import com.ite.crudpracticejavanotepad.pojo.NoteQueryParam;
 import com.ite.crudpracticejavanotepad.service.NoteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class NoteServiceImpl implements NoteService {
@@ -82,5 +85,24 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public ArrayList<Note> searchAllNotes(Long userId) {
         return noteMapper.findAllByUserId(userId);
+    }
+
+    //分页查询
+    @Override
+    public List<Note> searchByPage(NotePageDTO notePageDTO, Long userId) {
+
+        if(notePageDTO.getPageSize()==null||notePageDTO.getPageNum()==null){
+            throw new BusinessException("参数错误");
+        }
+        NoteQueryParam noteQueryParam = new NoteQueryParam();
+
+        noteQueryParam.setUserId(userId);
+        noteQueryParam.setOffset(notePageDTO.getPageNum()-1);
+        noteQueryParam.setPageSize(notePageDTO.getPageSize());
+
+
+
+
+        return noteMapper.findPageByUserId(noteQueryParam);
     }
 }

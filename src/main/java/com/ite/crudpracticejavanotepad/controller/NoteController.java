@@ -3,6 +3,7 @@ package com.ite.crudpracticejavanotepad.controller;
 
 import com.ite.crudpracticejavanotepad.pojo.Note;
 import com.ite.crudpracticejavanotepad.pojo.NoteDTO;
+import com.ite.crudpracticejavanotepad.pojo.NotePageDTO;
 import com.ite.crudpracticejavanotepad.pojo.Result;
 import com.ite.crudpracticejavanotepad.service.NoteService;
 import jakarta.servlet.http.HttpSession;
@@ -10,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping("/note")
@@ -60,4 +62,15 @@ public class NoteController {
     public Result<ArrayList<Note>> searchAllNotes(@SessionAttribute("UID") Long userId) {
         return Result.success("查询全部笔记成功", noteService.searchAllNotes(userId));
     }
+
+    //根据用户id分页查询
+    @GetMapping("/page")
+    public Result<List<Note>> searchByPage(NotePageDTO notePageDTO,@SessionAttribute("UID") Long userId){
+
+        return Result.success("查询成功",noteService.searchByPage(notePageDTO,userId));
+
+
+    }
+
+
 }
