@@ -10,6 +10,7 @@ import com.ite.crudpracticejavanotepad.query.NotePageQueryParam;
 import com.ite.crudpracticejavanotepad.query.NoteUpdateQueryParam;
 import com.ite.crudpracticejavanotepad.service.NoteService;
 import com.ite.crudpracticejavanotepad.vo.NoteVO;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,10 +18,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class NoteServiceImpl implements NoteService {
 
-    @Autowired
-    NoteMapper noteMapper;
+    private final NoteMapper noteMapper;
 
     //添加
     @Override

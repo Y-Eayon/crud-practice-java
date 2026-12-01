@@ -7,6 +7,7 @@ import com.ite.crudpracticejavanotepad.dto.UserLoginDTO;
 import com.ite.crudpracticejavanotepad.dto.UserRegisterDTO;
 import com.ite.crudpracticejavanotepad.service.UserService;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -15,15 +16,10 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
-
-    public UserServiceImpl(PasswordEncoder passwordEncoder) {
-        this.passwordEncoder = passwordEncoder;
-    }
-
-    @Autowired
-    UserMapper userMapper;
+    private final UserMapper userMapper;
 
     @Override
     public void register(UserRegisterDTO userRegisterDTO) {

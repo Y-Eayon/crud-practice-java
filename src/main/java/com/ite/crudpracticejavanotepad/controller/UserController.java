@@ -5,15 +5,16 @@ import com.ite.crudpracticejavanotepad.dto.UserLoginDTO;
 import com.ite.crudpracticejavanotepad.dto.UserRegisterDTO;
 import com.ite.crudpracticejavanotepad.service.UserService;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/user")
+@RequiredArgsConstructor
 public class UserController {
 
-    @Autowired
-    UserService userService;
+    private final UserService userService;
 
 
     //用户注册

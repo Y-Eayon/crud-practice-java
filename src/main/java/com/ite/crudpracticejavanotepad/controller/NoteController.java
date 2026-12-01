@@ -7,6 +7,7 @@ import com.ite.crudpracticejavanotepad.common.Result;
 import com.ite.crudpracticejavanotepad.dto.NoteUpdateDTO;
 import com.ite.crudpracticejavanotepad.service.NoteService;
 import com.ite.crudpracticejavanotepad.vo.NoteVO;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,10 +15,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/note")
+@RequiredArgsConstructor
 public class NoteController {
 
-    @Autowired
-    NoteService noteService;
+    private final NoteService noteService;
 
 
     //增加笔记
