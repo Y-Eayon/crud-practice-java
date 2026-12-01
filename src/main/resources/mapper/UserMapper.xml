@@ -6,7 +6,7 @@
         INSERT into user(nickname,sex,birthday,username,password,create_time,change_time)
         values(#{nickname},#{sex},#{birthday},#{username},#{password},#{createTime},#{changeTime})
     </insert>
-    <select id="findByUsername" resultType="com.ite.crudpracticejavanotepad.pojo.User">
+    <select id="findByUsername" resultType="com.ite.crudpracticejavanotepad.entity.User">
         SELECT id,nickname,sex,birthday,username,password,create_time,change_time from user
         where username=#{username}
     </select>

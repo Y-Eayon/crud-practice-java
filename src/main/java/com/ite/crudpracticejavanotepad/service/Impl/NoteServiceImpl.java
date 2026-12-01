@@ -1,17 +1,19 @@
 package com.ite.crudpracticejavanotepad.service.Impl;
 
+import com.ite.crudpracticejavanotepad.dto.NoteUpdateDTO;
 import com.ite.crudpracticejavanotepad.exception.BusinessException;
 import com.ite.crudpracticejavanotepad.mapper.NoteMapper;
-import com.ite.crudpracticejavanotepad.pojo.Note;
-import com.ite.crudpracticejavanotepad.pojo.NoteDTO;
-import com.ite.crudpracticejavanotepad.pojo.NotePageDTO;
-import com.ite.crudpracticejavanotepad.pojo.NoteQueryParam;
+import com.ite.crudpracticejavanotepad.dto.NoteAddDTO;
+import com.ite.crudpracticejavanotepad.dto.NotePageDTO;
+import com.ite.crudpracticejavanotepad.query.NoteAddQueryParam;
+import com.ite.crudpracticejavanotepad.query.NotePageQueryParam;
+import com.ite.crudpracticejavanotepad.query.NoteUpdateQueryParam;
 import com.ite.crudpracticejavanotepad.service.NoteService;
+import com.ite.crudpracticejavanotepad.vo.NoteVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -22,16 +24,17 @@ public class NoteServiceImpl implements NoteService {
 
     //添加
     @Override
-    public void addNote(NoteDTO noteDTO,Long userId) {
+    public void addNote(NoteAddDTO noteDTO, Long userId) {
 
-        Note note = new Note();
-        note.setName(noteDTO.getName());
-        note.setCreateTime(LocalDateTime.now());
-        note.setChangeTime(LocalDateTime.now());
-        note.setContent(noteDTO.getContent());
-        note.setUserId(userId);
+        NoteAddQueryParam noteAddQueryParam = new NoteAddQueryParam(
+                noteDTO.getName(),
+                LocalDateTime.now(),
+                LocalDateTime.now(),
+                noteDTO.getContent(),
+                userId
+        );
 
-        noteMapper.addNote(note);
+        noteMapper.addNote(noteAddQueryParam);
 
     }
 
@@ -39,7 +42,7 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public void deleteNote(Long noteId,Long userId) {
 
-        Note byIdAndUserId = noteMapper.findByIdAndUserId(noteId, userId);
+        NoteVO byIdAndUserId = noteMapper.findByIdAndUserId(noteId, userId);
 
         if(byIdAndUserId==null){
             throw new BusinessException("笔记不存在");
@@ -51,28 +54,30 @@ public class NoteServiceImpl implements NoteService {
 
     //修改
     @Override
-    public void changeNote(Long noteId, NoteDTO noteDTO,Long userId) {
+    public void changeNote(NoteUpdateDTO noteUpdateDTO, Long userId) {
 
-        Note byIdAndUserId = noteMapper.findByIdAndUserId(noteId, userId);
+        NoteVO byIdAndUserId = noteMapper.findByIdAndUserId(noteUpdateDTO.getId(), userId);
         if(byIdAndUserId==null){
             throw new BusinessException("笔记不存在");
         }
 
-        Note note = new Note();
-        note.setId(noteId);
-        note.setName(noteDTO.getName());
-        note.setChangeTime(LocalDateTime.now());
-        note.setContent(noteDTO.getContent());
+        NoteUpdateQueryParam noteUpdateQueryParam = new NoteUpdateQueryParam(
+                noteUpdateDTO.getId(),
+                noteUpdateDTO.getName(),
+                LocalDateTime.now(),
+                noteUpdateDTO.getContent(),
+                userId
+        );
 
-        noteMapper.updateByIdAndUserId(note,userId);
+        noteMapper.updateByIdAndUserId(noteUpdateQueryParam);
 
     }
 
     //查询
     @Override
-    public Note searchNote(Long noteId,Long userId) {
+    public NoteVO searchNote(Long noteId,Long userId) {
 
-        Note note = noteMapper.findByIdAndUserId(noteId,userId);
+        NoteVO note = noteMapper.findByIdAndUserId(noteId,userId);
 
         if(note==null){
             throw new BusinessException("笔记不存在");
@@ -83,13 +88,13 @@ public class NoteServiceImpl implements NoteService {
 
     //查询所有
     @Override
-    public ArrayList<Note> searchAllNotes(Long userId) {
+    public List<NoteVO> searchAllNotes(Long userId) {
         return noteMapper.findAllByUserId(userId);
     }
 
     //分页查询
     @Override
-    public List<Note> searchByPage(NotePageDTO notePageDTO, Long userId) {
+    public List<NoteVO> searchByPage(NotePageDTO notePageDTO, Long userId) {
 
         //先进行判空
         if(notePageDTO.getPageSize()==null||notePageDTO.getPageNum()==null){
@@ -105,15 +110,15 @@ public class NoteServiceImpl implements NoteService {
 
 
 
-        NoteQueryParam noteQueryParam = new NoteQueryParam();
+        NotePageQueryParam notePageQueryParam = new NotePageQueryParam();
 
-        noteQueryParam.setUserId(userId);
-        noteQueryParam.setOffset(notePageDTO.getPageNum()-1);
-        noteQueryParam.setPageSize(notePageDTO.getPageSize());
-
-
+        notePageQueryParam.setUserId(userId);
+        notePageQueryParam.setOffset(notePageDTO.getPageNum()-1);
+        notePageQueryParam.setPageSize(notePageDTO.getPageSize());
 
 
-        return noteMapper.findPageByUserId(noteQueryParam);
+
+
+        return noteMapper.findPageByUserId(notePageQueryParam);
     }
 }

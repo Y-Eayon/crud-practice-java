@@ -1,4 +1,4 @@
-package com.ite.crudpracticejavanotepad.pojo;
+package com.ite.crudpracticejavanotepad.query;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -9,8 +9,7 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Note {
-    private Long id;
+public class NoteAddQueryParam {
     private String name;
     private LocalDateTime createTime;
     private LocalDateTime changeTime;

@@ -1,8 +1,8 @@
 package com.ite.crudpracticejavanotepad.service;
 
-import com.ite.crudpracticejavanotepad.pojo.User;
-import com.ite.crudpracticejavanotepad.pojo.UserLoginDTO;
-import com.ite.crudpracticejavanotepad.pojo.UserRegisterDTO;
+import com.ite.crudpracticejavanotepad.entity.User;
+import com.ite.crudpracticejavanotepad.dto.UserLoginDTO;
+import com.ite.crudpracticejavanotepad.dto.UserRegisterDTO;
 import jakarta.servlet.http.HttpSession;
 
 public interface UserService {

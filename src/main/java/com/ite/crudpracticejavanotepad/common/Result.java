@@ -1,11 +1,9 @@
-package com.ite.crudpracticejavanotepad.pojo;
+package com.ite.crudpracticejavanotepad.common;
 
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.util.ArrayList;
 
 @Data
 @NoArgsConstructor

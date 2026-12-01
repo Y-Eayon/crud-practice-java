@@ -1,6 +1,6 @@
 package com.ite.crudpracticejavanotepad.exception;
 
-import com.ite.crudpracticejavanotepad.pojo.Result;
+import com.ite.crudpracticejavanotepad.common.Result;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;

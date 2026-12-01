@@ -1,11 +1,8 @@
 package com.ite.crudpracticejavanotepad.mapper;
 
-import com.ite.crudpracticejavanotepad.pojo.User;
+import com.ite.crudpracticejavanotepad.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-
-import java.time.LocalDateTime;
-import java.util.Date;
 
 @Mapper
 public interface UserMapper {

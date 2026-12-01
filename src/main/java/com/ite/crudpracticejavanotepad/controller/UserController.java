@@ -1,9 +1,8 @@
 package com.ite.crudpracticejavanotepad.controller;
 
-import com.ite.crudpracticejavanotepad.pojo.Result;
-import com.ite.crudpracticejavanotepad.pojo.User;
-import com.ite.crudpracticejavanotepad.pojo.UserLoginDTO;
-import com.ite.crudpracticejavanotepad.pojo.UserRegisterDTO;
+import com.ite.crudpracticejavanotepad.common.Result;
+import com.ite.crudpracticejavanotepad.dto.UserLoginDTO;
+import com.ite.crudpracticejavanotepad.dto.UserRegisterDTO;
 import com.ite.crudpracticejavanotepad.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;

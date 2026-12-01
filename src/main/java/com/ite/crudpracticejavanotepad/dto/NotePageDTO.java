@@ -1,4 +1,4 @@
-package com.ite.crudpracticejavanotepad.pojo;
+package com.ite.crudpracticejavanotepad.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

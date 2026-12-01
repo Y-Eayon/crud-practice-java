@@ -1,4 +1,4 @@
-package com.ite.crudpracticejavanotepad.pojo;
+package com.ite.crudpracticejavanotepad.query;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class NoteQueryParam {
+public class NotePageQueryParam {
     private Long userId;
     private Integer offset;
     private Integer pageSize;

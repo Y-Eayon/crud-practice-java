@@ -1,20 +1,20 @@
 package com.ite.crudpracticejavanotepad.service;
 
-import com.ite.crudpracticejavanotepad.pojo.Note;
-import com.ite.crudpracticejavanotepad.pojo.NoteDTO;
-import com.ite.crudpracticejavanotepad.pojo.NotePageDTO;
+import com.ite.crudpracticejavanotepad.dto.NoteAddDTO;
+import com.ite.crudpracticejavanotepad.dto.NotePageDTO;
+import com.ite.crudpracticejavanotepad.dto.NoteUpdateDTO;
+import com.ite.crudpracticejavanotepad.vo.NoteVO;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public interface NoteService {
-    void addNote(NoteDTO noteDTO,Long userId);
+    void addNote(NoteAddDTO noteDTO, Long userId);
     void deleteNote(Long noteId,Long userId);
-    void changeNote(Long noteId,NoteDTO noteDTO,Long userId);
-    Note searchNote(Long noteId,Long userId);
-    ArrayList<Note> searchAllNotes(Long userId);
+    void changeNote(NoteUpdateDTO noteUpdateDTO, Long userId);
+    NoteVO searchNote(Long noteId,Long userId);
+    List<NoteVO> searchAllNotes(Long userId);
 
-    List<Note> searchByPage(NotePageDTO notePageDTO, Long userId);
+    List<NoteVO> searchByPage(NotePageDTO notePageDTO, Long userId);
 }
