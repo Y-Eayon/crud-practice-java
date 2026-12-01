@@ -26,6 +26,12 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public void addNote(NoteAddDTO noteDTO, Long userId) {
 
+        //非空判断
+        if (noteDTO.getName() == null || noteDTO.getContent() == null) {
+            throw new BusinessException("名称或内容不能为null");
+        }
+
+
         NoteAddQueryParam noteAddQueryParam = new NoteAddQueryParam(
                 noteDTO.getName(),
                 LocalDateTime.now(),
@@ -34,21 +40,33 @@ public class NoteServiceImpl implements NoteService {
                 userId
         );
 
-        noteMapper.addNote(noteAddQueryParam);
+
+        int i = noteMapper.addNote(noteAddQueryParam);
+
+        //插入成功与否判断，并不是参数正确就一定能插入可能会有数据库层面的原因导致插入失败，因此再做一层校验判断
+
+        if (i == 0) {
+            throw new BusinessException("插入失败");
+        }
 
     }
 
     //删除
     @Override
-    public void deleteNote(Long noteId,Long userId) {
-
-        NoteVO byIdAndUserId = noteMapper.findByIdAndUserId(noteId, userId);
-
-        if(byIdAndUserId==null){
-            throw new BusinessException("笔记不存在");
+    public void deleteNote(Long noteId, Long userId) {
+        if (noteId <= 0) {
+            throw new BusinessException("id格式不合法");
         }
 
-        noteMapper.deleteByIdAndUserId(noteId,userId);
+        int i = noteMapper.deleteByIdAndUserId(noteId, userId);
+
+
+        if (i == 0) {
+            /*为0代表删除影响的行数为0，但为了颗粒度的精细可以进行一次sql判断是否是因为不存在的id
+             * 但是意识到如果有恶意攻击则会是两倍攻击强度且泄露信息，则最终选择统一返回*/
+            throw new BusinessException("笔记不存在或无权限删除");
+        }
+
 
     }
 
@@ -56,9 +74,11 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public void changeNote(NoteUpdateDTO noteUpdateDTO, Long userId) {
 
-        NoteVO byIdAndUserId = noteMapper.findByIdAndUserId(noteUpdateDTO.getId(), userId);
-        if(byIdAndUserId==null){
-            throw new BusinessException("笔记不存在");
+        //非空判断
+        if (noteUpdateDTO.getId() == null ||
+                noteUpdateDTO.getName() == null ||
+                noteUpdateDTO.getContent() == null) {
+            throw new BusinessException("参数错误");
         }
 
         NoteUpdateQueryParam noteUpdateQueryParam = new NoteUpdateQueryParam(
@@ -69,17 +89,36 @@ public class NoteServiceImpl implements NoteService {
                 userId
         );
 
-        noteMapper.updateByIdAndUserId(noteUpdateQueryParam);
+        int i = noteMapper.updateByIdAndUserId(noteUpdateQueryParam);
+
+        if (i == 0) {
+            /*
+             *
+             * 了解到一个机制，如果修改的内容和原本的数据完全一致是不会进行修改的
+             * 会导致返回0，表示影响了0行数据
+             * 但这样返回修改失败也不符合业务逻辑
+             * 于是可以借助修改时间的字段的更新导致每次更新必定会进行修改
+             * 所以此时如果返回0则是真正的修改失败
+             *
+             * */
+
+            throw new BusinessException("修改失败或笔记不存在");
+
+        }
 
     }
 
     //查询
     @Override
-    public NoteVO searchNote(Long noteId,Long userId) {
+    public NoteVO searchNote(Long noteId, Long userId) {
 
-        NoteVO note = noteMapper.findByIdAndUserId(noteId,userId);
+        if (noteId <= 0) {
+            throw new BusinessException("id格式不合法");
+        }
 
-        if(note==null){
+        NoteVO note = noteMapper.findByIdAndUserId(noteId, userId);
+
+        if (note == null) {
             throw new BusinessException("笔记不存在");
         }
 
@@ -97,26 +136,23 @@ public class NoteServiceImpl implements NoteService {
     public List<NoteVO> searchByPage(NotePageDTO notePageDTO, Long userId) {
 
         //先进行判空
-        if(notePageDTO.getPageSize()==null||notePageDTO.getPageNum()==null){
+        if (notePageDTO.getPageSize() == null || notePageDTO.getPageNum() == null) {
             throw new BusinessException("参数错误");
         }
         //页码合法校验
         Long total = noteMapper.countNoteByUserId(userId);
         long l = (total + notePageDTO.getPageSize() - 1) / notePageDTO.getPageSize();
 
-        if(notePageDTO.getPageNum()>l){
+        if (notePageDTO.getPageNum() > l) {
             throw new BusinessException("页码不存在");
         }
-
 
 
         NotePageQueryParam notePageQueryParam = new NotePageQueryParam();
 
         notePageQueryParam.setUserId(userId);
-        notePageQueryParam.setOffset(notePageDTO.getPageNum()-1);
+        notePageQueryParam.setOffset((notePageDTO.getPageNum() - 1)*notePageDTO.getPageSize());
         notePageQueryParam.setPageSize(notePageDTO.getPageSize());
-
-
 
 
         return noteMapper.findPageByUserId(notePageQueryParam);
