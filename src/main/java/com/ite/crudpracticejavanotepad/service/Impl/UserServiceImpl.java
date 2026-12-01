@@ -8,6 +8,7 @@ import com.ite.crudpracticejavanotepad.dto.UserRegisterDTO;
 import com.ite.crudpracticejavanotepad.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -25,23 +27,23 @@ public class UserServiceImpl implements UserService {
     public void register(UserRegisterDTO userRegisterDTO) {
 
         //昵称长度限制
-        if(userRegisterDTO.getNickname()==null||userRegisterDTO.getNickname().length()>6){
+        if (userRegisterDTO.getNickname() == null || userRegisterDTO.getNickname().length() > 6) {
             throw new BusinessException("昵称长度不合法");
         }
         //性别限制
-        if(!Objects.equals(userRegisterDTO.getSex(), "男") && !Objects.equals(userRegisterDTO.getSex(), "女")){
+        if (!Objects.equals(userRegisterDTO.getSex(), "男") && !Objects.equals(userRegisterDTO.getSex(), "女")) {
             throw new BusinessException("性别不合法");
         }
         //用户名限制
-        if(userRegisterDTO.getUsername()==null ||!userRegisterDTO.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")){
+        if (userRegisterDTO.getUsername() == null || !userRegisterDTO.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")) {
             throw new BusinessException("用户名格式错误");
         }
         User byUsername = userMapper.findByUsername(userRegisterDTO.getUsername());
-        if (byUsername!=null){
+        if (byUsername != null) {
             throw new BusinessException("用户名已存在");
         }
         //密码限制与修改
-        if(userRegisterDTO.getPassword()==null ||!userRegisterDTO.getPassword().matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9_]{6,16}$")){
+        if (userRegisterDTO.getPassword() == null || !userRegisterDTO.getPassword().matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9_]{6,16}$")) {
             throw new BusinessException("密码格式错误");
         }
 
@@ -56,6 +58,8 @@ public class UserServiceImpl implements UserService {
         user.setChangeTime(LocalDateTime.now());
 
         userMapper.register(user);
+        log.info("注册成功，userId={},username={}",
+                user.getId(), user.getUsername());
     }
 
     @Override
@@ -63,24 +67,26 @@ public class UserServiceImpl implements UserService {
 
 
         //用户名限制
-        if(userLoginDTO.getUsername()==null|| userLoginDTO.getPassword()==null){
+        if (userLoginDTO.getUsername() == null || userLoginDTO.getPassword() == null) {
             throw new BusinessException("用户名或密码不能为空");
         }
 
         User user = userMapper.findByUsername(userLoginDTO.getUsername());
 
-        if(user==null){
+        if (user == null) {
             throw new BusinessException("用户名不存在或密码错误");
         }
 
         //密码限制
 
-        if(!passwordEncoder.matches(userLoginDTO.getPassword(),user.getPassword())){
+        if (!passwordEncoder.matches(userLoginDTO.getPassword(), user.getPassword())) {
             throw new BusinessException("用户名不存在或密码错误");
         }
 
-        session.setAttribute("UID",user.getId());
+        session.setAttribute("UID", user.getId());
 
+        log.info("登录成功,userId={},username={}",
+                user.getId(), user.getUsername());
         return user;
 
     }

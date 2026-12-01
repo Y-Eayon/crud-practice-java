@@ -11,12 +11,14 @@ import com.ite.crudpracticejavanotepad.query.NoteUpdateQueryParam;
 import com.ite.crudpracticejavanotepad.service.NoteService;
 import com.ite.crudpracticejavanotepad.vo.NoteVO;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class NoteServiceImpl implements NoteService {
@@ -49,6 +51,10 @@ public class NoteServiceImpl implements NoteService {
         if (i == 0) {
             throw new BusinessException("插入失败");
         }
+        log.info("添加笔记成功！noteName={},createTime={},userId={}",
+                noteAddQueryParam.getName(),
+                noteAddQueryParam.getCreateTime(),
+                noteAddQueryParam.getUserId());
 
     }
 
@@ -68,6 +74,8 @@ public class NoteServiceImpl implements NoteService {
             throw new BusinessException("笔记不存在或无权限删除");
         }
 
+        log.info("删除笔记成功，noteId={},userId={}",
+                noteId, userId);
 
     }
 
@@ -106,6 +114,11 @@ public class NoteServiceImpl implements NoteService {
             throw new BusinessException("修改失败或笔记不存在");
 
         }
+        log.info("修改笔记成功,noteId={},noteName={},changeTime={},userId={}",
+                noteUpdateQueryParam.getId(),
+                noteUpdateQueryParam.getName(),
+                noteUpdateQueryParam.getChangeTime(),
+                noteUpdateQueryParam.getUserId());
 
     }
 
@@ -152,7 +165,7 @@ public class NoteServiceImpl implements NoteService {
         NotePageQueryParam notePageQueryParam = new NotePageQueryParam();
 
         notePageQueryParam.setUserId(userId);
-        notePageQueryParam.setOffset((notePageDTO.getPageNum() - 1)*notePageDTO.getPageSize());
+        notePageQueryParam.setOffset((notePageDTO.getPageNum() - 1) * notePageDTO.getPageSize());
         notePageQueryParam.setPageSize(notePageDTO.getPageSize());
 
 
