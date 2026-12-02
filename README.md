@@ -6,8 +6,7 @@
 
 ## 项目介绍
 
-该项目为本人练习Javacrud所写，项目有用户模块，包含注册，登录，登出接口；笔记模块，包含增删改查和分页查询五个接口。
-
+Spring Boot + MyBatis 笔记后端服务｜8 个 RESTful 接口 · Session 鉴权与拦截器 · 手写分页 · 索引优化
 
 
 ## 技术栈
@@ -167,4 +166,4 @@ password的值改成你自己的数据库密码（如果你创建了系统变量
 
 ### 启动
 
-运行启动类CrudPracticeJavaNotepadApplication即可。
+运行启动类JavaNotepadApplication即可。

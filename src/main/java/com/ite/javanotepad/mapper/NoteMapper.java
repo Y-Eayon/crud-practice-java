@@ -1,0 +1,20 @@
+package com.ite.javanotepad.mapper;
+
+import com.ite.javanotepad.query.NoteAddQueryParam;
+import com.ite.javanotepad.query.NotePageQueryParam;
+import com.ite.javanotepad.query.NoteUpdateQueryParam;
+import com.ite.javanotepad.vo.NoteVO;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+
+@Mapper
+public interface  NoteMapper {
+    int addNote(NoteAddQueryParam noteAddQueryParam);
+    int deleteByIdAndUserId(@Param("noteId") Long noteId,@Param("userId") Long userId);
+    int updateByIdAndUserId(NoteUpdateQueryParam noteUpdateQueryParam);
+    NoteVO findByIdAndUserId(@Param("noteId") Long noteId, @Param("userId") Long userId);
+    List<NoteVO> findPageByUserId(NotePageQueryParam notePageQueryParam);
+    Long countNoteByUserId(@Param("userId")Long userId);
+}

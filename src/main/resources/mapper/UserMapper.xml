@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.ite.crudpracticejavanotepad.mapper.UserMapper">
+<mapper namespace="com.ite.javanotepad.mapper.UserMapper">
     <insert id="register">
         INSERT into user(nickname,sex,birthday,username,password,create_time,change_time)
         values(#{nickname},#{sex},#{birthday},#{username},#{password},#{createTime},#{changeTime})
     </insert>
-    <select id="findByUsername" resultType="com.ite.crudpracticejavanotepad.entity.User">
+    <select id="findByUsername" resultType="com.ite.javanotepad.entity.User">
         SELECT id,nickname,sex,birthday,username,password,create_time,change_time from user
         where username=#{username}
     </select>

@@ -9,7 +9,7 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.ite</groupId>
-    <artifactId>crud-practice-java-notepad</artifactId>
+    <artifactId>java-notepad</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>crud-practice-java-notepad</name>
     <description>crud-practice-java-notepad</description>

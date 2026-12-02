@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.ite.crudpracticejavanotepad.mapper.NoteMapper">
-    <select id="findByIdAndUserId" resultType="com.ite.crudpracticejavanotepad.vo.NoteVO">
+<mapper namespace="com.ite.javanotepad.mapper.NoteMapper">
+    <select id="findByIdAndUserId" resultType="com.ite.javanotepad.vo.NoteVO">
         select id, name, create_time, change_time, content
         from note
         where id = #{noteId}
@@ -28,7 +28,7 @@
         where id=#{id}
         And user_id = #{userId}
     </update>
-    <select id="findPageByUserId" resultType="com.ite.crudpracticejavanotepad.vo.NoteVO">
+    <select id="findPageByUserId" resultType="com.ite.javanotepad.vo.NoteVO">
         SELECT id,name,create_time,change_time,content from note
         <where>
             user_id = #{userId}
