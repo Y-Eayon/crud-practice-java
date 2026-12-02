@@ -11,7 +11,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class PageVO<NoteVO> {
+public class PageVO<T> {
     //笔记总数
     private Long total;
     //笔记每页数
@@ -21,6 +21,6 @@ public class PageVO<NoteVO> {
     //笔记所在页数
     private Long pageNum;
     //笔记列表
-    private List<NoteVO> list;
+    private List<T> list;
 
 }

@@ -1,17 +1,17 @@
 package com.ite.crudpracticejavanotepad.service.Impl;
 
-import com.ite.crudpracticejavanotepad.exception.BusinessException;
-import com.ite.crudpracticejavanotepad.mapper.UserMapper;
-import com.ite.crudpracticejavanotepad.entity.User;
 import com.ite.crudpracticejavanotepad.dto.UserLoginDTO;
 import com.ite.crudpracticejavanotepad.dto.UserRegisterDTO;
+import com.ite.crudpracticejavanotepad.entity.User;
+import com.ite.crudpracticejavanotepad.exception.BusinessException;
+import com.ite.crudpracticejavanotepad.mapper.UserMapper;
 import com.ite.crudpracticejavanotepad.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
@@ -27,7 +27,7 @@ public class UserServiceImpl implements UserService {
     public void register(UserRegisterDTO userRegisterDTO) {
 
         //昵称长度限制
-        if (userRegisterDTO.getNickname().isBlank() || userRegisterDTO.getNickname().length() > 6) {
+        if (!StringUtils.hasText(userRegisterDTO.getNickname()) || userRegisterDTO.getNickname().length() > 6) {
             throw new BusinessException("昵称长度不合法");
         }
         //性别限制
@@ -35,7 +35,7 @@ public class UserServiceImpl implements UserService {
             throw new BusinessException("性别不合法");
         }
         //用户名限制
-        if (userRegisterDTO.getUsername().isBlank() || !userRegisterDTO.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")) {
+        if (userRegisterDTO.getUsername()==null || !userRegisterDTO.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")) {
             throw new BusinessException("用户名格式错误");
         }
         User byUsername = userMapper.findByUsername(userRegisterDTO.getUsername());

@@ -1,18 +1,15 @@
 package com.ite.crudpracticejavanotepad.controller;
 
 
+import com.ite.crudpracticejavanotepad.common.Result;
 import com.ite.crudpracticejavanotepad.dto.NoteAddDTO;
 import com.ite.crudpracticejavanotepad.dto.NotePageDTO;
-import com.ite.crudpracticejavanotepad.common.Result;
 import com.ite.crudpracticejavanotepad.dto.NoteUpdateDTO;
 import com.ite.crudpracticejavanotepad.service.NoteService;
 import com.ite.crudpracticejavanotepad.vo.NoteVO;
 import com.ite.crudpracticejavanotepad.vo.PageVO;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/note")

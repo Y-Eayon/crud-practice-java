@@ -6,7 +6,7 @@
 
 ## 项目介绍
 
-该项目为本人练习Javacrud所写，项目有用户模块，包含注册，登录，登出接口；笔记模块，包含增删改查，查所有和分页查询六个接口。
+该项目为本人练习Javacrud所写，项目有用户模块，包含注册，登录，登出接口；笔记模块，包含增删改查和分页查询五个接口。
 
 
 
@@ -54,7 +54,7 @@
 | :------------: | :----------: | :----------: | :------------------: | :-----------------: | ---- |
 | /user/register |     POST     |   用户注册   | JSON请求体（示例一） | 成功返回status：200 |      |
 |  /user/login   |     POST     |   用户登录   | JSON请求体（示例二） | 成功返回status：200 |      |
-| /user/lougout  |     POST     |   用户登出   |          无          | 成功返回status：200 |      |
+|  /user/logout  |     POST     |   用户登出   |          无          | 成功返回status：200 |      |
 
 示例一（用户注册JSON）：
 
@@ -88,14 +88,13 @@
 
 2，note接口表
 
-|  **接口地址**  | **请求方式** |  **接口说明**  |           **请求参数**            |    **返回说明**     |
-| :------------: | :----------: | :------------: | :-------------------------------: | :-----------------: |
-|     /note      |     POST     |    增加笔记    |       JSON请求体（示例一）        | 成功返回status：200 |
-| /note/{noteId} |    DELETE    |    删除笔记    | 路径参数@PathVariable Long noteId | 成功返回status：200 |
-|     /note      |     PUT      |    修改笔记    |       JSON请求体（示例二）        | 成功返回status：200 |
-| /note/{noteId} |     GET      | 根据ID查询笔记 | 路径参数@PathVariable Long noteId | 成功返回status：200 |
-| /note/findAll  |     GET      |  查询所有笔记  |                无                 | 成功返回status：200 |
-|   /note/page   |     GET      |  分页查询笔记  |     ？pageNum={}&pageSize={}      | 成功返回status：200 |
+|  **接口地址**  | **请求方式** |  **接口说明**  |           **请求参数**            |    **返回说明**     |      |
+| :------------: | :----------: | :------------: | :-------------------------------: | :-----------------: | ---- |
+|     /note      |     POST     |    增加笔记    |       JSON请求体（示例一）        | 成功返回status：200 |      |
+| /note/{noteId} |    DELETE    |    删除笔记    | 路径参数@PathVariable Long noteId | 成功返回status：200 |      |
+|     /note      |     PUT      |    修改笔记    |       JSON请求体（示例二）        | 成功返回status：200 |      |
+| /note/{noteId} |     GET      | 根据ID查询笔记 | 路径参数@PathVariable Long noteId | 成功返回status：200 |      |
+|   /note/page   |     GET      |  分页查询笔记  |     ？pageNum={}&pageSize={}      | 成功返回status：200 |      |
 
 示例一（增加笔记JSON）：
 
@@ -114,7 +113,7 @@
 ```JSON
 {
 
-  "id":"12",
+  "id":12,
 
   "name":"服务层路径优化测试1",
 

@@ -18,35 +18,35 @@ public class GlobalExceptionHandler {
     public Result<Void> handler(Exception e){
 
         log.error("未捕获异常",e);
-        return Result.fail("500",e.getMessage(), null);
+        return Result.fail("500","未知异常", null);
 
     }
 
     @ExceptionHandler(NotLoginException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public Result<Void> handler(NotLoginException e){
-        log.error("未登录异常",e);
-        return Result.fail("401", "未登录异常", null);
+        log.warn("未登录异常",e);
+        return Result.fail("401", e.getMessage(), null);
     }
     @ExceptionHandler(NoResourceFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Result<Void> handler(NoResourceFoundException e) {
 
-        log.error("无对应资源异常",e);
-        return Result.fail("404", "接口不存在" , null);
+        log.warn("无对应资源异常{}",e.getMessage());
+        return Result.fail("404", e.getMessage() , null);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Result<Void> handler(HttpMessageNotReadableException e) {
-        log.error("请求体格式异常",e);
-        return Result.fail("400", "请求体格式错误", null);
+        log.warn("请求体格式异常{}",e.getMessage());
+        return Result.fail("400", e.getMessage(), null);
     }
     @ExceptionHandler(BusinessException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Result<Void> handler(BusinessException e) {
-        log.error("业务异常",e);
-        return Result.fail("400", "业务异常", null);
+        log.warn("业务异常{}",e.getMessage());
+        return Result.fail("400", e.getMessage(), null);
     }
 
 }

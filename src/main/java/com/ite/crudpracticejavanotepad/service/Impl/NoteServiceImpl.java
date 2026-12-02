@@ -14,9 +14,9 @@ import com.ite.crudpracticejavanotepad.vo.PageVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j
@@ -31,7 +31,7 @@ public class NoteServiceImpl implements NoteService {
     public void addNote(NoteAddDTO noteDTO, Long userId) {
 
         //非空判断
-        if (noteDTO.getName().isBlank()|| noteDTO.getContent() == null) {
+        if (!StringUtils.hasText(noteDTO.getName())|| noteDTO.getContent() == null) {
             throw new BusinessException("名称无效或内容为null");
         }
 
@@ -86,7 +86,7 @@ public class NoteServiceImpl implements NoteService {
 
         //非空判断
         if (noteUpdateDTO.getId() == null ||
-                noteUpdateDTO.getName() == null ||
+                !StringUtils.hasText(noteUpdateDTO.getName())||
                 noteUpdateDTO.getContent() == null) {
             throw new BusinessException("参数错误");
         }
@@ -151,8 +151,8 @@ public class NoteServiceImpl implements NoteService {
             throw new BusinessException("参数错误");
         }
 
-        Long pageNum = notePageDTO.getPageNum();
-        Long pageSize = notePageDTO.getPageSize();
+        long pageNum = notePageDTO.getPageNum();
+        long pageSize = notePageDTO.getPageSize();
 
         if(pageNum<1){
             throw new BusinessException("页码不存在");
@@ -165,14 +165,8 @@ public class NoteServiceImpl implements NoteService {
         Long total = noteMapper.countNoteByUserId(userId);
         long l = (total + pageSize - 1) / pageSize;
 
-        if (pageNum > l) {
-
-            if(total==0&&pageNum==1) {
-
-                //代表没有笔记，直接返回空数组，不必再调用sql少走一次
-                return new PageVO<>(0L, 0L, 0L, 0L, new ArrayList<>());
-
-            }else throw new BusinessException("页码不存在");
+        if (pageNum > l&&!(total==0)) {
+            throw new BusinessException("页码不存在");
         }
 
 
@@ -185,8 +179,13 @@ public class NoteServiceImpl implements NoteService {
         pageVO.setTotal(total);
         pageVO.setPageNum(pageNum);
         pageVO.setPageSize(pageSize);
-        pageVO.setTotalPageNum(l);
-        pageVO.setList(noteMapper.findPageByUserId(notePageQueryParam));
+        if(total==0){
+            pageVO.setTotalPageNum(1L);
+            pageVO.setList(List.of());
+        }else {
+            pageVO.setTotalPageNum(l);
+            pageVO.setList(noteMapper.findPageByUserId(notePageQueryParam));
+        }
 
         return pageVO;
     }
