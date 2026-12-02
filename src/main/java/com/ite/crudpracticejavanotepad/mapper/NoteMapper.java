@@ -1,6 +1,5 @@
 package com.ite.crudpracticejavanotepad.mapper;
 
-import com.ite.crudpracticejavanotepad.entity.Note;
 import com.ite.crudpracticejavanotepad.query.NoteAddQueryParam;
 import com.ite.crudpracticejavanotepad.query.NotePageQueryParam;
 import com.ite.crudpracticejavanotepad.query.NoteUpdateQueryParam;
@@ -8,7 +7,6 @@ import com.ite.crudpracticejavanotepad.vo.NoteVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Mapper

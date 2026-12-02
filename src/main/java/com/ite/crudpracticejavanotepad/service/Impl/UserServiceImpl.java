@@ -27,7 +27,7 @@ public class UserServiceImpl implements UserService {
     public void register(UserRegisterDTO userRegisterDTO) {
 
         //昵称长度限制
-        if (userRegisterDTO.getNickname() == null || userRegisterDTO.getNickname().length() > 6) {
+        if (userRegisterDTO.getNickname().isBlank() || userRegisterDTO.getNickname().length() > 6) {
             throw new BusinessException("昵称长度不合法");
         }
         //性别限制
@@ -35,7 +35,7 @@ public class UserServiceImpl implements UserService {
             throw new BusinessException("性别不合法");
         }
         //用户名限制
-        if (userRegisterDTO.getUsername() == null || !userRegisterDTO.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")) {
+        if (userRegisterDTO.getUsername().isBlank() || !userRegisterDTO.getUsername().matches("^[a-zA-Z0-9_]{4,16}$")) {
             throw new BusinessException("用户名格式错误");
         }
         User byUsername = userMapper.findByUsername(userRegisterDTO.getUsername());

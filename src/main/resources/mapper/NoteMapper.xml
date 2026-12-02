@@ -43,7 +43,7 @@
         limit #{offset},#{pageSize}
     </select>
     <select id="countNoteByUserId" resultType="Long">
-        SELECT count(id)
+        SELECT count(*)
         from note
         where user_id = #{userId}
     </select>

@@ -1,10 +1,10 @@
 package com.ite.crudpracticejavanotepad.service.Impl;
 
+import com.ite.crudpracticejavanotepad.dto.NoteAddDTO;
+import com.ite.crudpracticejavanotepad.dto.NotePageDTO;
 import com.ite.crudpracticejavanotepad.dto.NoteUpdateDTO;
 import com.ite.crudpracticejavanotepad.exception.BusinessException;
 import com.ite.crudpracticejavanotepad.mapper.NoteMapper;
-import com.ite.crudpracticejavanotepad.dto.NoteAddDTO;
-import com.ite.crudpracticejavanotepad.dto.NotePageDTO;
 import com.ite.crudpracticejavanotepad.query.NoteAddQueryParam;
 import com.ite.crudpracticejavanotepad.query.NotePageQueryParam;
 import com.ite.crudpracticejavanotepad.query.NoteUpdateQueryParam;
@@ -13,7 +13,6 @@ import com.ite.crudpracticejavanotepad.vo.NoteVO;
 import com.ite.crudpracticejavanotepad.vo.PageVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -32,8 +31,8 @@ public class NoteServiceImpl implements NoteService {
     public void addNote(NoteAddDTO noteDTO, Long userId) {
 
         //非空判断
-        if (noteDTO.getName() == null || noteDTO.getContent() == null) {
-            throw new BusinessException("名称或内容不能为null");
+        if (noteDTO.getName().isBlank()|| noteDTO.getContent() == null) {
+            throw new BusinessException("名称无效或内容为null");
         }
 
 
