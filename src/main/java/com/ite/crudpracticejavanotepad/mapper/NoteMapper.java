@@ -15,7 +15,6 @@ public interface  NoteMapper {
     int deleteByIdAndUserId(@Param("noteId") Long noteId,@Param("userId") Long userId);
     int updateByIdAndUserId(NoteUpdateQueryParam noteUpdateQueryParam);
     NoteVO findByIdAndUserId(@Param("noteId") Long noteId, @Param("userId") Long userId);
-    List<NoteVO> findAllByUserId(@Param("userId") Long userId);
     List<NoteVO> findPageByUserId(NotePageQueryParam notePageQueryParam);
     Long countNoteByUserId(@Param("userId")Long userId);
 }

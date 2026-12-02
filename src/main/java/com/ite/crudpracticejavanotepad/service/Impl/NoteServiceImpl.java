@@ -140,12 +140,6 @@ public class NoteServiceImpl implements NoteService {
         return note;
     }
 
-    //查询所有
-    @Override
-    public List<NoteVO> searchAllNotes(Long userId) {
-        return noteMapper.findAllByUserId(userId);
-    }
-
     //分页查询
     @Override
     public PageVO<NoteVO> searchByPage(NotePageDTO notePageDTO, Long userId) {

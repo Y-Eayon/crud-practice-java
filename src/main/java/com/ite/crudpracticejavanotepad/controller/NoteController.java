@@ -58,12 +58,6 @@ public class NoteController {
 
     }
 
-    //查询全部笔记
-    @GetMapping("/findAll")
-    public Result<List<NoteVO>> searchAllNotes(@SessionAttribute("UID") Long userId) {
-        return Result.success("查询全部笔记成功", noteService.searchAllNotes(userId));
-    }
-
     //根据用户id分页查询
     @GetMapping("/page")
     public Result<PageVO<NoteVO>> searchByPage(NotePageDTO notePageDTO, @SessionAttribute("UID") Long userId){

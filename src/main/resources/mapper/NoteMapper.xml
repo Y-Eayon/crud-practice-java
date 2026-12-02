@@ -8,12 +8,6 @@
         where id = #{noteId}
           AND user_id = #{userId}
     </select>
-    <select id="findAllByUserId" resultType="com.ite.crudpracticejavanotepad.vo.NoteVO">
-        select id, name, create_time, change_time, content
-        from note
-        where user_id = #{userId}
-        order by id
-    </select>
     <insert id="addNote">
         insert into note(name, create_time, change_time, content, user_id)
         values (#{name}, #{createTime}, #{changeTime}, #{content}, #{userId})

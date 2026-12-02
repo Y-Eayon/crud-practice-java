@@ -15,7 +15,6 @@ public interface NoteService {
     void deleteNote(Long noteId,Long userId);
     void changeNote(NoteUpdateDTO noteUpdateDTO, Long userId);
     NoteVO searchNote(Long noteId,Long userId);
-    List<NoteVO> searchAllNotes(Long userId);
 
     PageVO<NoteVO> searchByPage(NotePageDTO notePageDTO, Long userId);
 }
