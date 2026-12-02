@@ -10,12 +10,14 @@ import com.ite.crudpracticejavanotepad.query.NotePageQueryParam;
 import com.ite.crudpracticejavanotepad.query.NoteUpdateQueryParam;
 import com.ite.crudpracticejavanotepad.service.NoteService;
 import com.ite.crudpracticejavanotepad.vo.NoteVO;
+import com.ite.crudpracticejavanotepad.vo.PageVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j
@@ -147,28 +149,52 @@ public class NoteServiceImpl implements NoteService {
 
     //分页查询
     @Override
-    public List<NoteVO> searchByPage(NotePageDTO notePageDTO, Long userId) {
+    public PageVO<NoteVO> searchByPage(NotePageDTO notePageDTO, Long userId) {
+
+        PageVO<NoteVO> pageVO = new PageVO<>();
 
         //先进行判空
         if (notePageDTO.getPageSize() == null || notePageDTO.getPageNum() == null) {
             throw new BusinessException("参数错误");
         }
+
+        Long pageNum = notePageDTO.getPageNum();
+        Long pageSize = notePageDTO.getPageSize();
+
+        if(pageNum<1){
+            throw new BusinessException("页码不存在");
+        }
+        if(pageSize<1||pageSize>100){
+            throw new BusinessException("页面条数不在有效范围,需在1-100");
+        }
+
         //页码合法校验
         Long total = noteMapper.countNoteByUserId(userId);
-        long l = (total + notePageDTO.getPageSize() - 1) / notePageDTO.getPageSize();
+        long l = (total + pageSize - 1) / pageSize;
 
-        if (notePageDTO.getPageNum() > l) {
-            throw new BusinessException("页码不存在");
+        if (pageNum > l) {
+
+            if(total==0&&pageNum==1) {
+
+                //代表没有笔记，直接返回空数组，不必再调用sql少走一次
+                return new PageVO<>(0L, 0L, 0L, 0L, new ArrayList<>());
+
+            }else throw new BusinessException("页码不存在");
         }
 
 
         NotePageQueryParam notePageQueryParam = new NotePageQueryParam();
 
         notePageQueryParam.setUserId(userId);
-        notePageQueryParam.setOffset((notePageDTO.getPageNum() - 1) * notePageDTO.getPageSize());
-        notePageQueryParam.setPageSize(notePageDTO.getPageSize());
+        notePageQueryParam.setOffset((pageNum - 1) * pageSize);
+        notePageQueryParam.setPageSize(pageSize);
 
+        pageVO.setTotal(total);
+        pageVO.setPageNum(pageNum);
+        pageVO.setPageSize(pageSize);
+        pageVO.setTotalPageNum(l);
+        pageVO.setList(noteMapper.findPageByUserId(notePageQueryParam));
 
-        return noteMapper.findPageByUserId(notePageQueryParam);
+        return pageVO;
     }
 }

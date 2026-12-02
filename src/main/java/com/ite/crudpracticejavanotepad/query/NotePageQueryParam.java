@@ -11,6 +11,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class NotePageQueryParam {
     private Long userId;
-    private Integer offset;
-    private Integer pageSize;
+    private Long offset;
+    private Long pageSize;
 }

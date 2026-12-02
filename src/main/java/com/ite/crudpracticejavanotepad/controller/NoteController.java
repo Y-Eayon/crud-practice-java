@@ -7,6 +7,7 @@ import com.ite.crudpracticejavanotepad.common.Result;
 import com.ite.crudpracticejavanotepad.dto.NoteUpdateDTO;
 import com.ite.crudpracticejavanotepad.service.NoteService;
 import com.ite.crudpracticejavanotepad.vo.NoteVO;
+import com.ite.crudpracticejavanotepad.vo.PageVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -65,7 +66,7 @@ public class NoteController {
 
     //根据用户id分页查询
     @GetMapping("/page")
-    public Result<List<NoteVO>> searchByPage(NotePageDTO notePageDTO, @SessionAttribute("UID") Long userId){
+    public Result<PageVO<NoteVO>> searchByPage(NotePageDTO notePageDTO, @SessionAttribute("UID") Long userId){
 
         return Result.success("查询成功",noteService.searchByPage(notePageDTO,userId));
 

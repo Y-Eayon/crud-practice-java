@@ -4,6 +4,7 @@ import com.ite.crudpracticejavanotepad.dto.NoteAddDTO;
 import com.ite.crudpracticejavanotepad.dto.NotePageDTO;
 import com.ite.crudpracticejavanotepad.dto.NoteUpdateDTO;
 import com.ite.crudpracticejavanotepad.vo.NoteVO;
+import com.ite.crudpracticejavanotepad.vo.PageVO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,5 +17,5 @@ public interface NoteService {
     NoteVO searchNote(Long noteId,Long userId);
     List<NoteVO> searchAllNotes(Long userId);
 
-    List<NoteVO> searchByPage(NotePageDTO notePageDTO, Long userId);
+    PageVO<NoteVO> searchByPage(NotePageDTO notePageDTO, Long userId);
 }

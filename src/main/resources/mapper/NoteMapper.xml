@@ -12,7 +12,7 @@
         select id, name, create_time, change_time, content
         from note
         where user_id = #{userId}
-        order by id;
+        order by id
     </select>
     <insert id="addNote">
         insert into note(name, create_time, change_time, content, user_id)
@@ -39,6 +39,7 @@
         <where>
             user_id = #{userId}
         </where>
+        order by id desc
         limit #{offset},#{pageSize}
     </select>
     <select id="countNoteByUserId" resultType="Long">
