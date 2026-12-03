@@ -9,4 +9,7 @@ public interface UserService {
     void register(UserRegisterDTO userRegisterDTO);
 
     User login(UserLoginDTO userLoginDTO, HttpSession session);
+
+    User me(Long userId);
+
 }

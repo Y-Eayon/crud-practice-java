@@ -8,4 +8,5 @@ import org.apache.ibatis.annotations.Param;
 public interface UserMapper {
     void register(User user);
     User findByUsername(@Param("username")String username);
+    User findByUserId(@Param("userId")Long userId);
 }

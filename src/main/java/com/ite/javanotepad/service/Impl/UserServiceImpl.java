@@ -90,4 +90,9 @@ public class UserServiceImpl implements UserService {
         return user;
 
     }
+
+    @Override
+    public User me(Long userId) {
+        return userMapper.findByUserId(userId);
+    }
 }
