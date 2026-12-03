@@ -18,7 +18,7 @@ public class GlobalExceptionHandler {
     public Result<Void> handler(Exception e){
 
         log.error("未捕获异常",e);
-        return Result.fail("500","未知异常", null);
+        return Result.fail(500,"未知异常", null);
 
     }
 
@@ -26,27 +26,27 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public Result<Void> handler(NotLoginException e){
         log.warn("未登录异常",e);
-        return Result.fail("401", e.getMessage(), null);
+        return Result.fail(401, e.getMessage(), null);
     }
     @ExceptionHandler(NoResourceFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Result<Void> handler(NoResourceFoundException e) {
 
         log.warn("无对应资源异常{}",e.getMessage());
-        return Result.fail("404", e.getMessage() , null);
+        return Result.fail(404, e.getMessage() , null);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Result<Void> handler(HttpMessageNotReadableException e) {
         log.warn("请求体格式异常{}",e.getMessage());
-        return Result.fail("400", e.getMessage(), null);
+        return Result.fail(400, e.getMessage(), null);
     }
     @ExceptionHandler(BusinessException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Result<Void> handler(BusinessException e) {
         log.warn("业务异常{}",e.getMessage());
-        return Result.fail("400", e.getMessage(), null);
+        return Result.fail(400, e.getMessage(), null);
     }
 
 }
