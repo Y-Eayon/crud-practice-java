@@ -6,7 +6,7 @@
 
 ## 项目介绍
 
-Spring Boot + MyBatis 笔记后端服务｜8 个 RESTful 接口 · Session 鉴权与拦截器 · 手写分页 · 索引优化
+Spring Boot + MyBatis 笔记后端服务｜9 个 RESTful 接口 · Session 鉴权与拦截器 · 手写分页 · 索引优化
 
 
 ## 技术栈
@@ -49,11 +49,12 @@ Spring Boot + MyBatis 笔记后端服务｜8 个 RESTful 接口 · Session 鉴�
 
 1，user接口表
 
-|  **接口地址**  | **请求方式** | **接口说明** |     **请求参数**     |    **返回说明**     |      |
-| :------------: | :----------: | :----------: | :------------------: | :-----------------: | ---- |
-| /user/register |     POST     |   用户注册   | JSON请求体（示例一） | 成功返回status：200 |      |
-|  /user/login   |     POST     |   用户登录   | JSON请求体（示例二） | 成功返回status：200 |      |
-|  /user/logout  |     POST     |   用户登出   |          无          | 成功返回status：200 |      |
+|  **接口地址**  | **请求方式** |   **接口说明**   |     **请求参数**     |    **返回说明**     |
+| :------------: | :----------: | :--------------: | :------------------: | :-----------------: |
+| /user/register |     POST     |     用户注册     | JSON请求体（示例一） | 成功返回status：200 |
+|  /user/login   |     POST     |     用户登录     | JSON请求体（示例二） | 成功返回status：200 |
+|  /user/logout  |     POST     |     用户登出     |          无          | 成功返回status：200 |
+|    /user/me    |     GET      | 用户登录状态校验 |          无          | 成功返回status：200 |
 
 示例一（用户注册JSON）：
 
